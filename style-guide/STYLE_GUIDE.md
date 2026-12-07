@@ -355,7 +355,7 @@ Use inline code for any Kokkos or CUDA API identifier, even in prose:
 
 ```markdown
 The `Kokkos::View` abstraction supports multiple memory spaces.
-Enable with `-DKokkos_ENABLE_CUDA_UVM=ON` during configuration.
+Enable with `-DKokkos_ENABLE_CUDA=ON` during configuration.
 ```
 
 ### Horizontal Rules
