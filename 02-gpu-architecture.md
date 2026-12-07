@@ -50,7 +50,10 @@ See: [CUDA Constant Memory](https://docs.nvidia.com/cuda/cuda-c-programming-guid
   - Performance overhead from implicit page migration
   - Lack of control over migration can introduce latency spikes
 - Usage in Kokkos:
-  - Enable with `-DKokkos_ENABLE_CUDA_UVM=ON` during Kokkos configuration
+  - Placement is chosen per View through its memory space template argument:
+    - `Kokkos::CudaSpace`: device memory
+    - `Kokkos::CudaUVMSpace`: managed memory
+    - `Kokkos::CudaHostPinnedSpace`: pinned host memory
   - Example:
     ```cpp
     Kokkos::View<float*, Kokkos::CudaSpace> a("a", N);               // Regular device memory
