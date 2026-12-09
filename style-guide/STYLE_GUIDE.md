@@ -309,25 +309,25 @@ Use the appropriate reference style based on where in the text the reference app
 **"See also:" pattern:**
 ```markdown
 See also:
-- [Kokkos Memory Spaces](https://kokkos.github.io/kokkos-core-wiki/API/core/memory_spaces/)
-- [CUDA Managed Memory](https://docs.nvidia.com/cuda/cuda-c-programming-guide/#um-unified-memory-programming-hd)
-- [CUDA Pinned Memory](https://docs.nvidia.com/cuda/cuda-c-programming-guide/#page-locked-host-memory)
+- [Kokkos Memory Spaces](https://kokkos.org/kokkos-core-wiki/API/core/memory_spaces.html)
+- [CUDA Managed Memory](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/understanding-memory.html#unified-memory)
+- [CUDA Pinned Memory](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/understanding-memory.html#page-locked-host-memory)
 ```
 
 **"References:" pattern:**
 ```markdown
 References:
-- [CUDA Unified Memory Programming](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#um-unified-memory-programming-hd)
-- [Kokkos Unified Memory](https://kokkos.github.io/kokkos-core-wiki/API/core/memory_spaces/#cudauvmsapce)
+- [CUDA Unified Memory Programming](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/unified-memory.html)
+- [Kokkos Unified Memory](https://kokkos.org/kokkos-core-wiki/API/core/memory_spaces.html#kokkos-cudauvmspace)
 ```
 
 ### Approved Reference Sources
 
 Prefer links to the following canonical sources:
 
-- **NVIDIA CUDA documentation**: `https://docs.nvidia.com/cuda/cuda-c-programming-guide/`
+- **NVIDIA CUDA Programming Guide**: `https://docs.nvidia.com/cuda/cuda-programming-guide/`
 - **NVIDIA CUDA Best Practices Guide**: `https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/`
-- **Kokkos Core Wiki**: `https://kokkos.github.io/kokkos-core-wiki/`
+- **Kokkos Core Wiki**: `https://kokkos.org/kokkos-core-wiki/`
 - **NVIDIA Developer Blog**: `https://developer.nvidia.com/blog/`
 
 Avoid linking to third-party tutorials or Stack Overflow. Avoid linking to specific version-tagged documentation unless the version matters (e.g., a CUDA 12.4-specific feature).

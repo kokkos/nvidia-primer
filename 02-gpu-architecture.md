@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 # Review of NVIDIA GPU architecture
 
 ## Thread Hierarchy and Execution Model
-NVIDIA GPUs execute work using a hierarchical parallelism model ([Programming Model](https://docs.nvidia.com/cuda/cuda-c-programming-guide/#programming-model)):
+NVIDIA GPUs execute work using a hierarchical parallelism model ([Programming Model](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html)):
 
 **Grid → Blocks → Warps → Threads**
 - **Threads**: Individual execution units that run in lockstep groups
@@ -14,10 +14,10 @@ NVIDIA GPUs execute work using a hierarchical parallelism model ([Programming Mo
 - **Thread Blocks**: Collections of threads (typically 128-1024) that can cooperate via shared memory and synchronization
 - **Grid**: The complete set of thread blocks launched by a kernel
 
-See: [Thread Hierarchy](https://docs.nvidia.com/cuda/cuda-c-programming-guide/#thread-hierarchy)
+See: [Thread Hierarchy](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html#thread-hierarchy)
 
 ## Memory Hierarchy
-GPUs have multiple memory spaces with different access speeds and scopes ([Memory Hierarchy](https://docs.nvidia.com/cuda/cuda-c-programming-guide/#memory-hierarchy)):
+GPUs have multiple memory spaces with different access speeds and scopes ([GPU Device Memory Spaces](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html#gpu-device-memory-spaces)):
 
 - **Registers**: Fastest, per-thread private memory
 - **Shared Memory**: Fast on-chip memory shared within a thread block (~100x faster than global memory)
@@ -37,7 +37,7 @@ GPUs have multiple memory spaces with different access speeds and scopes ([Memor
     - For true texture memory: use raw CUDA texture objects within Kokkos kernels (see example below)
 
 
-See: [CUDA Constant Memory](https://docs.nvidia.com/cuda/cuda-c-programming-guide/#constant-memory), [CUDA Texture Memory](https://docs.nvidia.com/cuda/cuda-c-programming-guide/#texture-memory)
+See: [CUDA Constant Memory](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html#constant-memory), [CUDA Texture Memory](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html#texture-and-surface-memory)
 
 ### Managed Memory and Pinned Memory
 
@@ -88,7 +88,7 @@ See: [CUDA Constant Memory](https://docs.nvidia.com/cuda/cuda-c-programming-guid
 - UVM-aware page prefetching (`cudaMemPrefetchAsync`) or careful staged access can reduce overhead, but explicit memory management still provides the best performance
 - For best performance and control, consider using explicit device and host memory (default in Kokkos), and use UVM only where it meaningfully simplifies the codebase
 
-See: [CUDA Unified Memory Programming](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#um-unified-memory-programming-hd), [Kokkos CudaUVMSpace](https://kokkos.org/kokkos-core-wiki/API/core/memory_spaces.html#kokkos-cudauvmspace)
+See: [CUDA Unified Memory Programming](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/unified-memory.html), [Kokkos CudaUVMSpace](https://kokkos.org/kokkos-core-wiki/API/core/memory_spaces.html#kokkos-cudauvmspace)
 
 **Pinned (Page-Locked) Host Memory**
 - Standard CUDA: Allocate via `cudaMallocHost` (or Kokkos `HostPinnedSpace`).
@@ -192,20 +192,20 @@ sudo modprobe nvidia_uvm uvm_perf_access_counter_mimc_migration_enable=0
 
 See also:
 - [Kokkos Memory Spaces](https://kokkos.org/kokkos-core-wiki/API/core/memory_spaces.html)
-- [CUDA Managed Memory](https://docs.nvidia.com/cuda/cuda-c-programming-guide/#um-unified-memory-programming-hd)
-- [CUDA Pinned Memory](https://docs.nvidia.com/cuda/cuda-c-programming-guide/#page-locked-host-memory)
+- [CUDA Managed Memory](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/understanding-memory.html#unified-memory)
+- [CUDA Pinned Memory](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/understanding-memory.html#page-locked-host-memory)
 - [03-data-management.md](03-data-management.md) — practical Kokkos patterns for the memory spaces described here
 
 
 ## Asynchronous Execution and Streams
-GPUs achieve high throughput through pipelining and concurrent execution ([Asynchronous Concurrent Execution](https://docs.nvidia.com/cuda/cuda-c-programming-guide/#asynchronous-concurrent-execution)):
+GPUs achieve high throughput through pipelining and concurrent execution ([Asynchronous Concurrent Execution](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/asynchronous-execution.html#what-is-asynchronous-concurrent-execution)):
 
 **CUDA Streams** enable:
-- Overlapping kernel execution with data transfers ([Overlap of Data Transfer and Kernel Execution](https://docs.nvidia.com/cuda/cuda-c-programming-guide/#overlap-of-data-transfer-and-kernel-execution))
-- Concurrent kernel execution on the same GPU ([Concurrent Kernel Execution](https://docs.nvidia.com/cuda/cuda-c-programming-guide/#concurrent-kernel-execution))
+- Overlapping kernel execution with data transfers ([Launching Memory Transfers in CUDA Streams](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/asynchronous-execution.html#launching-memory-transfers-in-cuda-streams))
+- Concurrent kernel execution on the same GPU ([Launching Kernels in CUDA Streams](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/asynchronous-execution.html#launching-kernels-in-cuda-streams))
 - Asynchronous host-device operations
 
-**Multi-Process Service (MPS)**: Enables multiple CPU processes to share a single GPU with improved utilization ([Multi-Device System](https://docs.nvidia.com/cuda/cuda-c-programming-guide/#multi-device-system))
+**Multi-Process Service (MPS)**: Enables multiple CPU processes to share a single GPU with improved utilization ([NVIDIA MPS documentation](https://docs.nvidia.com/deploy/mps/latest/index.html))
 
 ## Performance Considerations
 

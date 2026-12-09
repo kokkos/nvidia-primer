@@ -141,7 +141,7 @@ void process_external_data(double* external_ptr, int N) {
   - Loops with potential for vectorization
 - Profile to measure impact for your specific use case
 
-See: [CUDA C Best Practices Guide - Use Restrict](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#use-restrict)
+See: [CUDA Programming Guide - `__restrict__` Pointers](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-extensions.html#restrict-pointers)
 
 ### MDRangePolicy for Better Coalescing
 
